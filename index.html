@@ -1,0 +1,1541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Saanwari - STAGE Title Page Prototype</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        :root {
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #111111;
+            --bg-card: #1a1a1a;
+            --text-primary: #ffffff;
+            --text-secondary: #b3b3b3;
+            --text-muted: #666666;
+            --accent-red: #e50914;
+            --button-bg: #f5f5f5;
+            --button-text: #0a0a0a;
+        }
+
+        body {
+            font-family: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            max-width: 430px;
+            margin: 0 auto;
+            overflow-x: hidden;
+        }
+
+        /* VIDEO SECTION */
+        .video-section {
+            position: relative;
+            background: #000;
+        }
+
+        .video-header {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px;
+            z-index: 10;
+        }
+
+        .back-btn {
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .video-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .video-action-btn {
+            cursor: pointer;
+            opacity: 0.9;
+        }
+
+        .video-container {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16/9;
+            background: #000;
+        }
+
+        .video-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .video-controls-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 56px;
+        }
+
+        .skip-btn {
+            position: relative;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .skip-btn svg {
+            width: 40px;
+            height: 40px;
+        }
+
+        .play-pause-btn {
+            width: 52px;
+            height: 52px;
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .progress-section {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 12px 16px 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: linear-gradient(transparent, rgba(0,0,0,0.6));
+        }
+
+        .time-display {
+            font-size: 13px;
+            color: white;
+            font-weight: 500;
+        }
+
+        .progress-bar {
+            flex: 1;
+            height: 3px;
+            background: rgba(255,255,255,0.3);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            width: 48%;
+            height: 100%;
+            background: var(--accent-red);
+        }
+
+        .fullscreen-btn {
+            cursor: pointer;
+        }
+
+        /* TRAILER CONTROLS */
+        .trailer-seekbar {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: rgba(255,255,255,0.3);
+        }
+
+        .trailer-seekbar-fill {
+            width: 35%;
+            height: 100%;
+            background: var(--accent-red);
+        }
+
+        .trailer-duration {
+            position: absolute;
+            bottom: 16px;
+            left: 16px;
+            background: rgba(0,0,0,0.7);
+            color: white;
+            font-size: 13px;
+            font-weight: 500;
+            padding: 6px 10px;
+            border-radius: 4px;
+        }
+
+        .trailer-skip-btn {
+            position: absolute;
+            bottom: 16px;
+            right: 16px;
+            background: rgba(255,255,255,0.15);
+            border: 1px solid rgba(255,255,255,0.3);
+            color: white;
+            font-family: 'Bricolage Grotesque', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            padding: 10px 24px;
+            border-radius: 50px;
+            cursor: pointer;
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+        }
+
+        .trailer-skip-btn:active {
+            background: rgba(255,255,255,0.25);
+        }
+
+        /* CONTENT SECTION - DARK */
+        .content-section {
+            background: var(--bg-primary);
+            padding: 20px;
+        }
+
+        .movie-title {
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .meta-info {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+        }
+
+        .synopsis {
+            font-size: 15px;
+            color: var(--text-secondary);
+            line-height: 1.55;
+            margin-top: 16px;
+            margin-bottom: 20px;
+        }
+
+        .view-more {
+            color: var(--text-primary);
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        /* PRIMARY CTA - WHITE BUTTON */
+        .primary-cta {
+            width: 100%;
+            padding: 16px 24px;
+            background: var(--button-bg);
+            border: none;
+            border-radius: 8px;
+            color: var(--button-text);
+            font-family: 'Bricolage Grotesque', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: all 0.2s;
+            margin-bottom: 24px;
+        }
+
+        .primary-cta:hover {
+            background: #e8e8e8;
+        }
+
+        .primary-cta svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        /* ACTION BAR */
+        .action-bar {
+            display: flex;
+            justify-content: space-around;
+            padding-bottom: 24px;
+            border-bottom: 1px solid #222;
+        }
+
+        .action-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            padding: 8px 16px;
+        }
+
+        .action-icon svg {
+            width: 26px;
+            height: 26px;
+            stroke: var(--text-primary);
+        }
+
+        .action-label {
+            font-size: 12px;
+            color: var(--text-primary);
+            font-weight: 400;
+        }
+
+        /* SECTION HEADERS */
+        .section-header {
+            padding: 20px 20px 12px;
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-primary);
+            background: var(--bg-primary);
+        }
+
+        /* CLIPS SECTION */
+        .clips-section {
+            padding: 0 20px 8px;
+            background: var(--bg-primary);
+        }
+
+        .clips-scroll {
+            display: flex;
+            gap: 12px;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+            padding-bottom: 8px;
+        }
+
+        .clips-scroll::-webkit-scrollbar {
+            display: none;
+        }
+
+        .clip-card {
+            flex: 0 0 260px;
+            scroll-snap-align: start;
+            border-radius: 12px;
+            overflow: hidden;
+            background: var(--bg-card);
+            cursor: pointer;
+        }
+
+        .clip-thumbnail {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16/9;
+        }
+
+        .clip-thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .clip-play-icon {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 44px;
+            height: 44px;
+            background: rgba(0,0,0,0.7);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .clip-play-icon::after {
+            content: '';
+            width: 0;
+            height: 0;
+            border-left: 14px solid white;
+            border-top: 8px solid transparent;
+            border-bottom: 8px solid transparent;
+            margin-left: 4px;
+        }
+
+        .clip-duration {
+            position: absolute;
+            bottom: 8px;
+            right: 8px;
+            background: rgba(0,0,0,0.8);
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            color: white;
+            font-weight: 500;
+        }
+
+        .clip-info {
+            padding: 12px 14px;
+        }
+
+        .clip-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+        }
+
+        .clip-description {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        /* CAST SECTION */
+        .cast-section {
+            padding: 0 20px 8px;
+            background: var(--bg-primary);
+        }
+
+        .cast-scroll {
+            display: flex;
+            gap: 20px;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .cast-scroll::-webkit-scrollbar {
+            display: none;
+        }
+
+        .cast-card {
+            flex: 0 0 85px;
+            text-align: center;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .cast-image {
+            width: 85px;
+            height: 85px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin-bottom: 10px;
+            border: 2px solid #333;
+        }
+
+        .cast-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .cast-character {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 2px;
+        }
+
+        .cast-role {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        /* INTERVIEWS SECTION */
+        .interviews-section {
+            padding: 0 20px 8px;
+            background: var(--bg-primary);
+        }
+
+        .interviews-scroll {
+            display: flex;
+            gap: 12px;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .interviews-scroll::-webkit-scrollbar {
+            display: none;
+        }
+
+        .interview-card {
+            flex: 0 0 150px;
+            border-radius: 12px;
+            overflow: hidden;
+            background: var(--bg-card);
+            cursor: pointer;
+        }
+
+        .interview-thumbnail {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 9/14;
+        }
+
+        .interview-thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .interview-badge {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            background: var(--accent-red);
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 9px;
+            font-weight: 700;
+            color: white;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        .interview-badge.bts {
+            background: #ff9800;
+        }
+
+        .interview-play-icon {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 40px;
+            height: 40px;
+            background: rgba(0,0,0,0.7);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .interview-play-icon::after {
+            content: '';
+            width: 0;
+            height: 0;
+            border-left: 12px solid white;
+            border-top: 7px solid transparent;
+            border-bottom: 7px solid transparent;
+            margin-left: 3px;
+        }
+
+        .interview-info {
+            padding: 12px;
+        }
+
+        .interview-title {
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--text-primary);
+            line-height: 1.4;
+        }
+
+        /* TRUST SECTION */
+        .trust-section {
+            margin: 16px 20px;
+            padding: 18px;
+            background: var(--bg-card);
+            border-radius: 16px;
+            border: 1px solid #2a2a2a;
+        }
+
+        .trust-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .stage-badge {
+            background: var(--accent-red);
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 700;
+            color: white;
+            letter-spacing: 0.5px;
+        }
+
+        .trust-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .trust-benefits {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .benefit-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .benefit-check {
+            width: 22px;
+            height: 22px;
+            background: rgba(76, 175, 80, 0.15);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #4caf50;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .benefit-text {
+            font-size: 14px;
+            color: var(--text-primary);
+        }
+
+        .benefit-text span {
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+
+        .trial-cta {
+            width: 100%;
+            margin-top: 18px;
+            padding: 14px 24px;
+            background: var(--button-bg);
+            border: none;
+            border-radius: 8px;
+            color: var(--button-text);
+            font-family: 'Bricolage Grotesque', sans-serif;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.2s;
+        }
+
+        .trial-cta:hover {
+            background: #e8e8e8;
+        }
+
+        /* VIDEO OVERLAY - EXPANDED CARD STYLE */
+        .video-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.75);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 16px;
+        }
+
+        .video-overlay.active {
+            display: flex;
+            animation: fadeIn 0.2s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .video-overlay-container {
+            position: relative;
+            width: 100%;
+            max-width: 360px;
+            max-height: 90vh;
+            background: var(--bg-card);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 25px 80px rgba(0,0,0,0.6);
+            animation: scaleIn 0.25s ease-out;
+            touch-action: pan-y;
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9) translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .video-overlay-container.closing {
+            animation: scaleOut 0.2s ease-in forwards;
+        }
+
+        @keyframes scaleOut {
+            from {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+            to {
+                opacity: 0;
+                transform: scale(0.9) translateY(40px);
+            }
+        }
+
+        .video-overlay-close {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            width: 36px;
+            height: 36px;
+            background: rgba(0,0,0,0.5);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 1001;
+            border: none;
+        }
+
+        .video-overlay-close svg {
+            width: 18px;
+            height: 18px;
+            stroke: white;
+            stroke-width: 2.5;
+        }
+
+        .video-overlay-drag {
+            position: absolute;
+            top: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 36px;
+            height: 4px;
+            background: rgba(255,255,255,0.3);
+            border-radius: 2px;
+            z-index: 1001;
+        }
+
+        .video-overlay video {
+            width: 100%;
+            display: block;
+            background: #000;
+        }
+
+        .video-overlay-info {
+            padding: 16px 18px 20px;
+            background: var(--bg-card);
+        }
+
+        .video-overlay-badge {
+            display: inline-block;
+            background: var(--accent-red);
+            color: white;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 4px 8px;
+            border-radius: 4px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        .video-overlay-title {
+            font-size: 17px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 6px;
+            line-height: 1.3;
+        }
+
+        .video-overlay-desc {
+            font-size: 13px;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+
+        /* PAYWALL MODAL - STAGE STYLE */
+        .paywall-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: #000;
+            z-index: 1000;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            overflow-y: auto;
+        }
+
+        .paywall-overlay.active {
+            display: flex;
+        }
+
+        .paywall-container {
+            width: 100%;
+            max-width: 430px;
+            min-height: 100vh;
+            background: #000;
+            background-image:
+                radial-gradient(ellipse 80% 50% at 50% 0%, rgba(60, 45, 15, 0.6) 0%, transparent 60%),
+                linear-gradient(180deg, #1a1408 0%, #000 30%);
+            padding: 20px 24px 40px;
+            position: relative;
+        }
+
+        .paywall-back {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            width: 40px;
+            height: 40px;
+            background: transparent;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        .paywall-back svg {
+            width: 28px;
+            height: 28px;
+            stroke: white;
+        }
+
+        .paywall-header {
+            text-align: center;
+            margin-bottom: 20px;
+            padding-top: 40px;
+        }
+
+        .paywall-special {
+            font-size: 26px;
+            font-weight: 500;
+            font-style: italic;
+            color: white;
+            margin-bottom: 4px;
+        }
+
+        .paywall-today {
+            font-size: 24px;
+            font-weight: 700;
+            color: #e6a832;
+        }
+
+        .paywall-diamond {
+            width: 90px;
+            height: 90px;
+            margin: 24px auto;
+        }
+
+        .paywall-diamond svg {
+            width: 100%;
+            height: 100%;
+            filter: drop-shadow(0 8px 25px rgba(230, 168, 50, 0.5));
+        }
+
+        .paywall-price {
+            text-align: center;
+            margin-bottom: 8px;
+        }
+
+        .paywall-price-current {
+            font-size: 64px;
+            font-weight: 700;
+            color: white;
+            line-height: 1;
+        }
+
+        .paywall-price-current span {
+            font-size: 42px;
+        }
+
+        .paywall-price-old {
+            font-size: 22px;
+            color: #555;
+            text-decoration: line-through;
+            margin-left: 10px;
+            vertical-align: middle;
+        }
+
+        .paywall-trial-text {
+            text-align: center;
+            font-size: 24px;
+            font-weight: 600;
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .paywall-divider {
+            width: 50%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #333, transparent);
+            margin: 0 auto 16px;
+        }
+
+        .paywall-cancel {
+            text-align: center;
+            font-size: 20px;
+            font-weight: 600;
+            color: #e6a832;
+            margin-bottom: 12px;
+        }
+
+        .paywall-auto-text {
+            text-align: center;
+            font-size: 13px;
+            color: #777;
+            margin-bottom: 24px;
+            padding: 0 20px;
+        }
+
+        .paywall-promo-card {
+            background: #8b1a1a;
+            border-radius: 16px;
+            padding: 24px 20px;
+            margin-bottom: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .paywall-promo-card img {
+            width: 100px;
+            height: 140px;
+            object-fit: cover;
+            object-position: top;
+            margin-bottom: 12px;
+        }
+
+        .paywall-promo-greeting {
+            font-size: 13px;
+            color: #ccc;
+            margin-bottom: 2px;
+        }
+
+        .paywall-promo-name {
+            font-size: 13px;
+            color: white;
+            font-weight: 500;
+        }
+
+        .paywall-cta-wrapper {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 16px 24px 32px;
+            background: linear-gradient(0deg, #000 70%, transparent 100%);
+            z-index: 1001;
+            display: none;
+            justify-content: center;
+        }
+
+        .paywall-overlay.active .paywall-cta-wrapper {
+            display: flex;
+        }
+
+        .paywall-cta-wrapper button {
+            width: 100%;
+            max-width: 382px;
+            padding: 16px 24px;
+            background: #1a8754;
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-family: 'Bricolage Grotesque', sans-serif;
+            font-size: 17px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .paywall-cta-wrapper button:active {
+            background: #156b44;
+        }
+
+        /* SIMILAR MOVIES - HORIZONTAL SCROLL */
+        .similar-section {
+            padding: 0 20px 100px;
+            background: var(--bg-primary);
+        }
+
+        .similar-scroll {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+            padding-bottom: 8px;
+        }
+
+        .similar-scroll::-webkit-scrollbar {
+            display: none;
+        }
+
+        .similar-card {
+            flex: 0 0 120px;
+            scroll-snap-align: start;
+            position: relative;
+            aspect-ratio: 2/3;
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .similar-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .similar-badge {
+            position: absolute;
+            top: 6px;
+            left: 6px;
+            background: var(--accent-red);
+            padding: 3px 6px;
+            border-radius: 3px;
+            font-size: 7px;
+            font-weight: 700;
+            color: white;
+            text-transform: uppercase;
+        }
+
+        /* STICKY CTA */
+        .sticky-cta {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 430px;
+            padding: 12px 20px 28px;
+            background: linear-gradient(0deg, var(--bg-primary) 80%, transparent 100%);
+            z-index: 100;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+        }
+
+        .sticky-cta.visible {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .sticky-cta button {
+            width: 100%;
+            padding: 15px 24px;
+            background: var(--button-bg);
+            border: none;
+            border-radius: 8px;
+            color: var(--button-text);
+            font-family: 'Bricolage Grotesque', sans-serif;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+    </style>
+</head>
+<body>
+    <!-- VIDEO SECTION -->
+    <section class="video-section">
+        <div class="video-header">
+            <div class="back-btn">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                    <polyline points="15 18 9 12 15 6"/>
+                </svg>
+            </div>
+            <div class="video-actions">
+                <!-- Chromecast Icon -->
+                <div class="video-action-btn">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                        <path d="M2 16.1A5 5 0 0 1 5.9 20M2 12.05A9 9 0 0 1 9.95 20M2 8V6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-6"/>
+                        <circle cx="2" cy="20" r="0" fill="white"/>
+                    </svg>
+                </div>
+                <div class="video-action-btn">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
+                        <circle cx="12" cy="5" r="2"/>
+                        <circle cx="12" cy="12" r="2"/>
+                        <circle cx="12" cy="19" r="2"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+        <div class="video-container">
+            <img src="https://media.stage.in/episode/horizontal/large/episode-horizontal-ratio_16_9-1757653431724.webp" alt="Saanwari">
+
+            <!-- Seek bar -->
+            <div class="trailer-seekbar">
+                <div class="trailer-seekbar-fill"></div>
+            </div>
+
+            <!-- Trailer duration badge -->
+            <div class="trailer-duration">02:08</div>
+
+            <!-- Skip button only -->
+            <button class="trailer-skip-btn">Skip</button>
+        </div>
+    </section>
+
+    <!-- CONTENT SECTION - DARK BG -->
+    <div class="content-section">
+        <h1 class="movie-title">Saanwari</h1>
+        <p class="meta-info">2024 • Action • Movie</p>
+
+        <button class="primary-cta">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M8 5v14l11-7z"/>
+            </svg>
+            Start Watching
+        </button>
+
+        <p class="synopsis">In a village in Haryana, where the female population is the lowest, a grand grandmother lives grandsons... <span class="view-more">View More</span></p>
+
+        <div class="action-bar">
+            <div class="action-item">
+                <div class="action-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+                        <path d="M4 12v8a2 2 0 002 2h12a2 2 0 002-2v-8M16 6l-4-4-4 4M12 2v13"/>
+                    </svg>
+                </div>
+                <span class="action-label">Share</span>
+            </div>
+            <div class="action-item">
+                <div class="action-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+                    </svg>
+                </div>
+                <span class="action-label">Download</span>
+            </div>
+            <div class="action-item">
+                <div class="action-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+                        <path d="M12 5v14M5 12h14"/>
+                    </svg>
+                </div>
+                <span class="action-label">Add to List</span>
+            </div>
+            <div class="action-item">
+                <div class="action-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                    </svg>
+                </div>
+                <span class="action-label">Rate</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- BEST MOMENTS -->
+    <h2 class="section-header">Best Moments</h2>
+    <section class="clips-section">
+        <div class="clips-scroll">
+            <div class="clip-card" onclick="playVideo('RJ_Sanwari_Baanjh_SingleClipAd_1x1.mp4', 'Meet Saanwari', 'The moment that started it all', 'CLIP')">
+                <div class="clip-thumbnail">
+                    <img src="clip1.png" alt="Clip 1">
+                    <div class="clip-play-icon"></div>
+                    <span class="clip-duration">0:45</span>
+                </div>
+                <div class="clip-info">
+                    <div class="clip-title">Meet Saanwari</div>
+                    <div class="clip-description">The moment that started it all</div>
+                </div>
+            </div>
+            <div class="clip-card">
+                <div class="clip-thumbnail">
+                    <img src="clip2.png" alt="Clip 2">
+                    <div class="clip-play-icon"></div>
+                    <span class="clip-duration">0:38</span>
+                </div>
+                <div class="clip-info">
+                    <div class="clip-title">The Bond</div>
+                    <div class="clip-description">When love finds its way</div>
+                </div>
+            </div>
+            <div class="clip-card">
+                <div class="clip-thumbnail">
+                    <img src="clip3.png" alt="Clip 3">
+                    <div class="clip-play-icon"></div>
+                    <span class="clip-duration">0:52</span>
+                </div>
+                <div class="clip-info">
+                    <div class="clip-title">Love Blossoms</div>
+                    <div class="clip-description">A heart-touching moment</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CAST -->
+    <h2 class="section-header">Meet the Characters</h2>
+    <section class="cast-section">
+        <div class="cast-scroll">
+            <a href="https://characters4.stage.in/?series=sanwri&character=sanwri" class="cast-card" target="_blank">
+                <div class="cast-image">
+                    <img src="saanwari-cast.png" alt="Saanwari">
+                </div>
+                <div class="cast-character">Saanwari</div>
+                <div class="cast-role">The Bride</div>
+            </a>
+            <a href="https://characters4.stage.in/?series=sanwri&character=bhanwar" class="cast-card" target="_blank">
+                <div class="cast-image">
+                    <img src="bhanwar-cast.png" alt="Bhanwar">
+                </div>
+                <div class="cast-character">Bhanwar</div>
+                <div class="cast-role">The Husband</div>
+            </a>
+            <a href="https://characters4.stage.in/?series=sanwri&character=bhairo" class="cast-card" target="_blank">
+                <div class="cast-image">
+                    <img src="bhairon-cast.png" alt="Bhairon">
+                </div>
+                <div class="cast-character">Bhairon</div>
+                <div class="cast-role">The Elder</div>
+            </a>
+        </div>
+    </section>
+
+    <!-- MORE ABOUT SAANWARI -->
+    <h2 class="section-header">More About Saanwari</h2>
+    <section class="interviews-section">
+        <div class="interviews-scroll">
+            <div class="interview-card" onclick="playVideo('RJ_Saanwari_Kinnarbyte_9x16.mp4', 'किन्नरों ने क्यूं किया समर्थन?', 'Community support story behind Saanwari', 'INTERVIEW')">
+                <div class="interview-thumbnail">
+                    <img src="interview1.png" alt="Community Support">
+                    <span class="interview-badge">Community</span>
+                    <div class="interview-play-icon"></div>
+                </div>
+                <div class="interview-info">
+                    <div class="interview-title">किन्नरों ने क्यूं किया समर्थन?</div>
+                </div>
+            </div>
+            <div class="interview-card">
+                <div class="interview-thumbnail">
+                    <img src="interview2.png" alt="Behind the Scenes">
+                    <span class="interview-badge bts">BTS</span>
+                    <div class="interview-play-icon"></div>
+                </div>
+                <div class="interview-info">
+                    <div class="interview-title">Making of Saanwari</div>
+                </div>
+            </div>
+            <div class="interview-card">
+                <div class="interview-thumbnail">
+                    <img src="interview3.png" alt="Viral Story">
+                    <span class="interview-badge bts">Viral</span>
+                    <div class="interview-play-icon"></div>
+                </div>
+                <div class="interview-info">
+                    <div class="interview-title">The Story That Went Viral</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TRUST SECTION -->
+    <section class="trust-section">
+        <div class="trust-header">
+            <span class="stage-badge">STAGE</span>
+            <span class="trust-title">Start your free trial</span>
+        </div>
+        <div class="trust-benefits">
+            <div class="benefit-item">
+                <div class="benefit-check">✓</div>
+                <div class="benefit-text">7 Days Free <span>→ Then ₹399/year</span></div>
+            </div>
+            <div class="benefit-item">
+                <div class="benefit-check">✓</div>
+                <div class="benefit-text">Cancel Anytime <span>• No questions asked</span></div>
+            </div>
+            <div class="benefit-item">
+                <div class="benefit-check">✓</div>
+                <div class="benefit-text">100+ Regional Stories <span>• All dialects</span></div>
+            </div>
+        </div>
+        <button class="trial-cta">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M8 5v14l11-7z"/>
+            </svg>
+            Start Free Trial
+        </button>
+    </section>
+
+    <!-- SIMILAR MOVIES -->
+    <h2 class="section-header">Similar Movies</h2>
+    <section class="similar-section">
+        <div class="similar-scroll">
+            <div class="similar-card">
+                <img src="https://media.stage.in/episode/vertical/small/episode-vertical-ratio_2_3-1758776557317.webp" alt="Similar 1">
+                <span class="similar-badge">STAGE ORIGINAL</span>
+            </div>
+            <div class="similar-card">
+                <img src="https://media.stage.in/show/vertical/small/muklavo-hr_har_eng_2x3.jpg" alt="Similar 2">
+                <span class="similar-badge">STAGE PRESENTS</span>
+            </div>
+            <div class="similar-card">
+                <img src="https://media.stage.in/episode/vertical/small/episode-vertical-ratio_2_3-1757653431551.webp" alt="Similar 3">
+                <span class="similar-badge">STAGE ORIGINAL</span>
+            </div>
+            <div class="similar-card">
+                <img src="https://media.stage.in/episode/vertical/small/episode-vertical-ratio_2_3-1758776557317.webp" alt="Similar 4">
+                <span class="similar-badge">STAGE ORIGINAL</span>
+            </div>
+            <div class="similar-card">
+                <img src="https://media.stage.in/show/vertical/small/muklavo-hr_har_eng_2x3.jpg" alt="Similar 5">
+                <span class="similar-badge">STAGE PRESENTS</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- STICKY CTA -->
+    <div class="sticky-cta" id="stickyCta">
+        <button>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M8 5v14l11-7z"/>
+            </svg>
+            Start Watching
+        </button>
+    </div>
+
+    <!-- VIDEO OVERLAY -->
+    <div class="video-overlay" id="videoOverlay">
+        <div class="video-overlay-container" id="videoContainer">
+            <div class="video-overlay-drag"></div>
+            <button class="video-overlay-close" onclick="closeVideo()">
+                <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M18 6L6 18M6 6l12 12"/>
+                </svg>
+            </button>
+            <video id="overlayVideo" controls playsinline>
+                <source src="" type="video/mp4">
+            </video>
+            <div class="video-overlay-info">
+                <div class="video-overlay-badge" id="overlayBadge">CLIP</div>
+                <div class="video-overlay-title" id="overlayTitle"></div>
+                <div class="video-overlay-desc" id="overlayDesc"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAYWALL OVERLAY -->
+    <div class="paywall-overlay" id="paywallOverlay" onclick="if(event.target===this)closePaywall()">
+        <div class="paywall-container">
+            <button class="paywall-back" onclick="closePaywall()">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+                    <polyline points="15 18 9 12 15 6"/>
+                </svg>
+            </button>
+
+            <div class="paywall-header">
+                <div class="paywall-special">Special Offer</div>
+                <div class="paywall-today">Only for today!</div>
+            </div>
+
+            <!-- Golden Diamond -->
+            <div class="paywall-diamond">
+                <svg viewBox="0 0 100 100" fill="none">
+                    <defs>
+                        <linearGradient id="diamondGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#f7d774"/>
+                            <stop offset="30%" style="stop-color:#e6a832"/>
+                            <stop offset="60%" style="stop-color:#f7d774"/>
+                            <stop offset="100%" style="stop-color:#c4882a"/>
+                        </linearGradient>
+                        <linearGradient id="diamondShine" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" style="stop-color:#fff9e6"/>
+                            <stop offset="100%" style="stop-color:#e6a832"/>
+                        </linearGradient>
+                    </defs>
+                    <polygon points="50,10 85,40 50,90 15,40" fill="url(#diamondGold)"/>
+                    <polygon points="50,10 85,40 50,50 15,40" fill="url(#diamondShine)" opacity="0.7"/>
+                    <polygon points="15,40 50,50 50,90" fill="#c4882a"/>
+                    <polygon points="85,40 50,50 50,90" fill="#e6a832"/>
+                    <polygon points="50,20 65,40 50,55 35,40" fill="#fff9e6" opacity="0.5"/>
+                </svg>
+            </div>
+
+            <div class="paywall-price">
+                <span class="paywall-price-current"><span>₹</span>1</span>
+                <span class="paywall-price-old">₹199</span>
+            </div>
+
+            <div class="paywall-trial-text">7-Day Trial</div>
+
+            <div class="paywall-divider"></div>
+
+            <div class="paywall-cancel">Cancel anytime</div>
+
+            <div class="paywall-auto-text">After 7 day, ₹199 for 1 months will start automatically</div>
+
+            <!-- Promo card -->
+            <div class="paywall-promo-card">
+                <img src="neeraj-chopra.png" alt="Neeraj Chopra" onerror="this.src='saanwari-cast.png'">
+                <div class="paywall-promo-greeting">Ram Ram ji</div>
+                <div class="paywall-promo-name">Neeraj Chopra Gold medalist</div>
+            </div>
+
+            <!-- Spacer for sticky CTA -->
+            <div style="height: 80px;"></div>
+
+            <!-- Sticky CTA -->
+            <div class="paywall-cta-wrapper">
+                <button onclick="startTrial()">Start trial</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const stickyCta = document.getElementById('stickyCta');
+        const primaryCta = document.querySelector('.primary-cta');
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    stickyCta.classList.remove('visible');
+                } else {
+                    stickyCta.classList.add('visible');
+                }
+            });
+        }, { threshold: 0 });
+
+        observer.observe(primaryCta);
+
+        // Video overlay functions
+        const videoOverlay = document.getElementById('videoOverlay');
+        const videoContainer = document.getElementById('videoContainer');
+        const overlayVideo = document.getElementById('overlayVideo');
+        const overlayTitle = document.getElementById('overlayTitle');
+        const overlayDesc = document.getElementById('overlayDesc');
+        const overlayBadge = document.getElementById('overlayBadge');
+
+        function playVideo(src, title, desc, badge) {
+            overlayVideo.src = src;
+            overlayTitle.textContent = title || '';
+            overlayDesc.textContent = desc || '';
+            overlayBadge.textContent = badge || 'CLIP';
+            overlayBadge.style.background = badge === 'BTS' ? '#ff9800' : badge === 'INTERVIEW' ? '#9c27b0' : '#e50914';
+            videoContainer.classList.remove('closing');
+            videoOverlay.classList.add('active');
+            overlayVideo.play();
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeVideo() {
+            videoContainer.classList.add('closing');
+            overlayVideo.pause();
+            setTimeout(() => {
+                overlayVideo.src = '';
+                videoOverlay.classList.remove('active');
+                videoContainer.classList.remove('closing');
+                document.body.style.overflow = '';
+            }, 200);
+        }
+
+        // Close on backdrop click
+        videoOverlay.addEventListener('click', (e) => {
+            if (e.target === videoOverlay) {
+                closeVideo();
+            }
+        });
+
+        // Swipe down to close
+        let startY = 0;
+        let currentY = 0;
+        let isDragging = false;
+
+        videoContainer.addEventListener('touchstart', (e) => {
+            startY = e.touches[0].clientY;
+            isDragging = true;
+        }, { passive: true });
+
+        videoContainer.addEventListener('touchmove', (e) => {
+            if (!isDragging) return;
+            currentY = e.touches[0].clientY;
+            const diff = currentY - startY;
+            if (diff > 0) {
+                videoContainer.style.transform = `translateY(${diff}px)`;
+                videoContainer.style.opacity = 1 - (diff / 400);
+            }
+        }, { passive: true });
+
+        videoContainer.addEventListener('touchend', () => {
+            if (!isDragging) return;
+            isDragging = false;
+            const diff = currentY - startY;
+            if (diff > 100) {
+                closeVideo();
+            }
+            videoContainer.style.transform = '';
+            videoContainer.style.opacity = '';
+            startY = 0;
+            currentY = 0;
+        });
+
+        // Paywall functions
+        const paywallOverlay = document.getElementById('paywallOverlay');
+
+        function openPaywall() {
+            paywallOverlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closePaywall() {
+            paywallOverlay.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function startTrial() {
+            // Show success state
+            const container = document.querySelector('.paywall-container');
+            container.innerHTML = `
+                <div style="text-align: center; padding: 120px 24px 40px;">
+                    <div style="width: 100px; height: 100px; background: rgba(26, 135, 84, 0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 32px;">
+                        <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="#1a8754" stroke-width="3">
+                            <polyline points="20 6 9 17 4 12"/>
+                        </svg>
+                    </div>
+                    <h2 style="font-size: 26px; font-weight: 700; color: white; margin-bottom: 12px;">Welcome to STAGE!</h2>
+                    <p style="font-size: 15px; color: #888; margin-bottom: 48px; line-height: 1.5;">Your 7-day trial has started.<br>Enjoy Saanwari and 100+ regional stories!</p>
+                    <button onclick="closePaywall(); location.reload();" style="width: 100%; padding: 16px 24px; background: #1a8754; border: none; border-radius: 10px; color: white; font-family: 'Bricolage Grotesque', sans-serif; font-size: 17px; font-weight: 600; cursor: pointer;">
+                        Start Watching Saanwari
+                    </button>
+                </div>
+            `;
+        }
+
+        // Connect all CTAs to paywall
+        document.querySelector('.primary-cta').addEventListener('click', openPaywall);
+        document.querySelector('.trial-cta').addEventListener('click', openPaywall);
+        document.querySelector('.sticky-cta button').addEventListener('click', openPaywall);
+    </script>
+</body>
+</html>
